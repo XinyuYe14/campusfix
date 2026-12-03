@@ -30,7 +30,7 @@ function App() {
     }
   }
 
-  // Connection status: sync again when the connection comes back
+  // Connection status
   useEffect(() => {
     function goOnline() {
       setOnline(true);
@@ -57,6 +57,7 @@ function App() {
       direction: data.direction,
       tilt: data.tilt,
       createdAt: new Date().toLocaleString(),
+      updatedAt: Date.now(),
     };
     setReports([newReport, ...reports]);
     if (photo) {
@@ -68,7 +69,7 @@ function App() {
   function editReport(id, category, note) {
     const updatedReports = reports.map((report) => {
       if (report.id === id) {
-        return { ...report, category: category, note: note };
+        return { ...report, category: category, note: note, updatedAt: Date.now() };
       }
       return report;
     });

@@ -1,4 +1,4 @@
-// Upload local reports, download the server's, and merge them by id
+// Merge by id: the newest edit wins, deleted reports are skipped
 export async function syncReports(localReports, deletedIds) {
   const response = await fetch("/api/reports");
   if (!response.ok) throw new Error("Server error");
@@ -6,8 +6,12 @@ export async function syncReports(localReports, deletedIds) {
 
   const merged = [...localReports];
   serverReports.forEach((report) => {
-    const known = merged.some((item) => item.id === report.id);
-    if (!known && !deletedIds.includes(report.id)) merged.push(report);
+    const index = merged.findIndex((item) => item.id === report.id);
+    if (index === -1) {
+      if (!deletedIds.includes(report.id)) merged.push(report);
+    } else if ((report.updatedAt || 0) > (merged[index].updatedAt || 0)) {
+      merged[index] = report;
+    }
   });
   merged.sort((a, b) => b.id.localeCompare(a.id));
 

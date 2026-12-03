@@ -17,7 +17,7 @@ function Report(props) {
 
   function handleSave(event) {
     event.preventDefault();
-    if (note === "") return;
+    if (note.trim() === "") return;
     props.editReport(report.id, category, note);
     setEditing(false);
   }

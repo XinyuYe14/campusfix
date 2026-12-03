@@ -72,7 +72,6 @@ function ReportForm(props) {
       found = true;
       window.removeEventListener(eventName, onOrientation);
       setDirection(Math.round(heading) % 360);
-      // Tilt: beta is 0 when the phone lies flat, 90 when upright
       if (event.beta !== null) setTilt(Math.round(event.beta - 90));
       setStatus("");
     }
