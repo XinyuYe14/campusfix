@@ -1,0 +1,84 @@
+import { useState } from "react";
+import "./App.css";
+import usePersistedState from "./usePersistedState";
+import { db } from "./db";
+import CATEGORIES from "./categories";
+import ReportForm from "./components/ReportForm";
+import Report from "./components/Report";
+
+function App() {
+  const [reports, setReports] = usePersistedState("reports", []);
+  const [filter, setFilter] = useState("All");
+
+  // Create
+  async function addReport(data, photo) {
+    const newReport = {
+      id: "report-" + Date.now(),
+      category: data.category,
+      note: data.note,
+      location: data.location,
+      createdAt: new Date().toLocaleString(),
+    };
+    setReports([newReport, ...reports]);
+    if (photo) {
+      await db.photos.put({ id: newReport.id, photo: photo });
+    }
+  }
+
+  // Update
+  function editReport(id, category, note) {
+    const updatedReports = reports.map((report) => {
+      if (report.id === id) {
+        return { ...report, category: category, note: note };
+      }
+      return report;
+    });
+    setReports(updatedReports);
+  }
+
+  // Delete
+  async function deleteReport(id) {
+    setReports(reports.filter((report) => report.id !== id));
+    await db.photos.delete(id);
+  }
+
+  // Read
+  const filteredReports =
+    filter === "All" ? reports : reports.filter((report) => report.category === filter);
+
+  return (
+    <div className="app">
+      {/* Header */}
+      <header className="header">
+        <h1>Outdoor Report</h1>
+        <p>Report problems you find on site.</p>
+      </header>
+
+      <main>
+        {/* Form */}
+        <ReportForm addReport={addReport} />
+
+        {/* Report list */}
+        <section className="list-header">
+          <h2>
+            {filteredReports.length} {filteredReports.length === 1 ? "report" : "reports"}
+          </h2>
+          <select value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter by category">
+            <option>All</option>
+            {CATEGORIES.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </section>
+
+        <ul className="report-list">
+          {filteredReports.map((report) => (
+            <Report key={report.id} report={report} editReport={editReport} deleteReport={deleteReport} />
+          ))}
+        </ul>
+      </main>
+    </div>
+  );
+}
+
+export default App;

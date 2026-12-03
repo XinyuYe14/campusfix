@@ -1,0 +1,148 @@
+/* Layout */
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.header {
+  background: #5d7690;
+  color: #fff;
+  margin: 0 -16px 16px;
+  padding: 20px 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.header p {
+  margin: 4px 0 0;
+  opacity: 0.9;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #c9d0d7;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  background: #5d7690;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-light {
+  background: #e7eaee;
+  color: #2f3a45;
+}
+
+.btn-danger {
+  background: #a85f5f;
+}
+
+.btn-main {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  font-size: 1.05rem;
+}
+
+/* Reports */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.list-header select {
+  width: auto;
+}
+
+.report-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tag {
+  display: inline-block;
+  background: #e3e9ef;
+  color: #4a6078;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.note {
+  font-size: 1.05rem;
+  margin: 8px 0 4px;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #6b7380;
+  margin: 4px 0;
+}
+
+.status {
+  color: #a85f5f;
+}
+
+/* Photos and camera */
+.photo,
+.camera-video {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Links */
+a {
+  color: #4a6078;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #2f3a45;
+}

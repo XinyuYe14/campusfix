@@ -1,0 +1,23 @@
+{
+  "name": "Outdoor Report",
+  "short_name": "Report",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#5d7690",
+  "description": "Report problems found on a large outdoor site.",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
