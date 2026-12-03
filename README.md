@@ -1,7 +1,7 @@
-# Outdoor Report
+# CampusFix
 
-A Progressive Web App (PWA) for reporting problems on a large outdoor site, such as a park or a campus.
-Built with React and Vite for COMP10013 Dynamic Web Technologies (CW01, Project Idea 4).
+A Progressive Web App (PWA) for reporting problems on a university campus, such as broken lights, water leaks, damaged furniture or litter.
+Built with React and Vite for COMP10013 Dynamic Web Technologies (CW01, Project Idea 4: Reporting App for large outdoor site).
 
 - **Live app:** https://outdoor-report.vercel.app
 - **Repository:** https://github.com/XinyuYe14/outdoor-report

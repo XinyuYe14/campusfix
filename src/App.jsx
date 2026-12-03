@@ -68,8 +68,8 @@ function App() {
     <div className="app">
       {/* Header */}
       <header className="header">
-        <h1>Outdoor Report</h1>
-        <p>Report problems you find on site.</p>
+        <h1>CampusFix</h1>
+        <p>Report broken things you find on campus.</p>
       </header>
 
       {!isOnline && (

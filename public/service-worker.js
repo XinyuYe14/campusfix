@@ -1,4 +1,4 @@
-const CACHE_NAME = "outdoor-report-v1";
+const CACHE_NAME = "campusfix-v1";
 
 // Install: cache the app shell
 self.addEventListener("install", (event) => {

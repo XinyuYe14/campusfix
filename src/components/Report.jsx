@@ -44,7 +44,7 @@ function Report(props) {
     }
 
     if (navigator.share) {
-      const shareData = { title: "Outdoor Report", text: text };
+      const shareData = { title: "CampusFix report", text: text };
       if (photo) {
         const blob = await fetch(photo.photo).then((response) => response.blob());
         const file = new File([blob], "report.jpg", { type: "image/jpeg" });
@@ -58,7 +58,7 @@ function Report(props) {
         return;
       }
     } else {
-      window.location.href = "mailto:?subject=" + encodeURIComponent("Outdoor Report") + "&body=" + encodeURIComponent(text);
+      window.location.href = "mailto:?subject=" + encodeURIComponent("CampusFix report") + "&body=" + encodeURIComponent(text);
     }
   }
 
