@@ -3,7 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
 import CATEGORIES from "../categories";
 import Camera from "./Camera";
-import { toCompassPoint } from "../compass";
+import { toCompassPoint, toTiltLabel } from "../compass";
 
 function Report(props) {
   const report = props.report;
@@ -41,6 +41,9 @@ function Report(props) {
     }
     if (report.direction !== undefined && report.direction !== null) {
       text += "\nFacing: " + toCompassPoint(report.direction) + " (" + report.direction + "°)";
+    }
+    if (report.tilt !== undefined && report.tilt !== null) {
+      text += "\nCamera: " + toTiltLabel(report.tilt) + " (" + report.tilt + "°)";
     }
 
     if (navigator.share) {
@@ -115,6 +118,7 @@ function Report(props) {
       {report.direction !== undefined && report.direction !== null && (
         <p className="meta">
           Facing: {toCompassPoint(report.direction)} ({report.direction}°)
+          {report.tilt !== undefined && report.tilt !== null && ` · Camera ${toTiltLabel(report.tilt)} (${report.tilt}°)`}
         </p>
       )}
 

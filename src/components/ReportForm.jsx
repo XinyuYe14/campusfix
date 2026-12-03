@@ -1,13 +1,14 @@
 import { useState } from "react";
 import CATEGORIES from "../categories";
 import Camera from "./Camera";
-import { toCompassPoint } from "../compass";
+import { toCompassPoint, toTiltLabel } from "../compass";
 
 function ReportForm(props) {
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [note, setNote] = useState("");
   const [location, setLocation] = useState(null);
   const [direction, setDirection] = useState(null);
+  const [tilt, setTilt] = useState(null);
   const [status, setStatus] = useState("");
   const [photo, setPhoto] = useState(null);
   const [showCamera, setShowCamera] = useState(false);
@@ -71,6 +72,8 @@ function ReportForm(props) {
       found = true;
       window.removeEventListener(eventName, onOrientation);
       setDirection(Math.round(heading) % 360);
+      // Tilt: beta is 0 when the phone lies flat, 90 when upright
+      if (event.beta !== null) setTilt(Math.round(event.beta - 90));
       setStatus("");
     }
 
@@ -94,10 +97,11 @@ function ReportForm(props) {
       setStatus("Please write a description first");
       return;
     }
-    props.addReport({ category: category, note: note, location: location, direction: direction }, photo);
+    props.addReport({ category: category, note: note, location: location, direction: direction, tilt: tilt }, photo);
     setNote("");
     setLocation(null);
     setDirection(null);
+    setTilt(null);
     setPhoto(null);
     setStatus("");
   }
@@ -144,6 +148,7 @@ function ReportForm(props) {
       {direction !== null && (
         <p className="meta">
           Facing: {toCompassPoint(direction)} ({direction}°)
+          {tilt !== null && ` · Camera ${toTiltLabel(tilt)} (${tilt}°)`}
         </p>
       )}
 

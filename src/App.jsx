@@ -5,16 +5,36 @@ import { db } from "./db";
 import CATEGORIES from "./categories";
 import ReportForm from "./components/ReportForm";
 import Report from "./components/Report";
+import { syncReports } from "./sync";
 
 function App() {
   const [reports, setReports] = usePersistedState("reports", []);
   const [filter, setFilter] = useState("All");
   const [isOnline, setOnline] = useState(navigator.onLine);
+  const [deletedIds, setDeletedIds] = usePersistedState("deletedIds", []);
+  const [syncStatus, setSyncStatus] = useState("Not synced yet");
 
-  // Connection status
+  // Sync with server
+  async function handleSync() {
+    if (!navigator.onLine) {
+      setSyncStatus("Offline: reports will sync when you are back online");
+      return;
+    }
+    setSyncStatus("Syncing...");
+    try {
+      const merged = await syncReports(reports, deletedIds);
+      setReports(merged);
+      setSyncStatus("Synced at " + new Date().toLocaleTimeString());
+    } catch {
+      setSyncStatus("Sync failed, your reports are still saved on this device");
+    }
+  }
+
+  // Connection status: sync again when the connection comes back
   useEffect(() => {
     function goOnline() {
       setOnline(true);
+      handleSync();
     }
     function goOffline() {
       setOnline(false);
@@ -25,7 +45,7 @@ function App() {
       window.removeEventListener("online", goOnline);
       window.removeEventListener("offline", goOffline);
     };
-  }, []);
+  });
 
   // Create
   async function addReport(data, photo) {
@@ -35,6 +55,7 @@ function App() {
       note: data.note,
       location: data.location,
       direction: data.direction,
+      tilt: data.tilt,
       createdAt: new Date().toLocaleString(),
     };
     setReports([newReport, ...reports]);
@@ -57,6 +78,7 @@ function App() {
   // Delete
   async function deleteReport(id) {
     setReports(reports.filter((report) => report.id !== id));
+    setDeletedIds([...deletedIds, id]);
     await db.photos.delete(id);
   }
 
@@ -71,6 +93,13 @@ function App() {
         <h1>CampusFix</h1>
         <p>Report broken things you find on campus.</p>
       </header>
+
+      <section className="sync-bar">
+        <span>{syncStatus}</span>
+        <button type="button" className="btn btn-light" onClick={handleSync} disabled={!isOnline}>
+          Sync now
+        </button>
+      </section>
 
       {!isOnline && (
         <p className="offline">You are offline. Reports are still saved on this device.</p>

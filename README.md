@@ -3,8 +3,8 @@
 A Progressive Web App (PWA) for reporting problems on a university campus, such as broken lights, water leaks, damaged furniture or litter.
 Built with React and Vite for COMP10013 Dynamic Web Technologies (CW01, Project Idea 4: Reporting App for large outdoor site).
 
-- **Live app:** https://outdoor-report.vercel.app
-- **Repository:** https://github.com/XinyuYe14/outdoor-report
+- **Live app:** https://campusfix-xinyu.vercel.app
+- **Repository:** https://github.com/XinyuYe14/campusfix
 
 ## Features
 
@@ -32,8 +32,8 @@ Built with React and Vite for COMP10013 Dynamic Web Technologies (CW01, Project 
 ## Install and run
 
 ```bash
-git clone https://github.com/XinyuYe14/outdoor-report.git
-cd outdoor-report
+git clone https://github.com/XinyuYe14/campusfix.git
+cd campusfix
 npm install
 npm run dev
 ```
@@ -99,7 +99,7 @@ The agent (`agent.cjs`, based on the Week 8 agentic-deploy-demo) follows an obse
 To use it in your own copy, add these in **Settings → Secrets and variables → Actions**:
 
 - Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
-- Variable: `PRODUCTION_URL` (for example `https://outdoor-report.vercel.app`)
+- Variable: `PRODUCTION_URL` (for example `https://campusfix-xinyu.vercel.app`)
 
 ## Libraries
 
