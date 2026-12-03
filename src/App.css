@@ -146,3 +146,13 @@ a {
 a:hover {
   color: #2f3a45;
 }
+
+/* Offline banner */
+.offline {
+  background: #f3e6cf;
+  color: #6b5330;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-weight: 600;
+}

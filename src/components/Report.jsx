@@ -3,6 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db";
 import CATEGORIES from "../categories";
 import Camera from "./Camera";
+import { toCompassPoint } from "../compass";
 
 function Report(props) {
   const report = props.report;
@@ -30,6 +31,35 @@ function Report(props) {
   async function handleCapture(imageSrc) {
     await db.photos.put({ id: report.id, photo: imageSrc });
     setShowCamera(false);
+  }
+
+  // Share with other people
+  async function handleShare() {
+    let text = report.category + ": " + report.note + "\nReported: " + report.createdAt;
+    if (report.location) {
+      text += "\nMap: https://www.openstreetmap.org/?mlat=" + report.location.latitude + "&mlon=" + report.location.longitude;
+    }
+    if (report.direction !== undefined && report.direction !== null) {
+      text += "\nFacing: " + toCompassPoint(report.direction) + " (" + report.direction + "°)";
+    }
+
+    if (navigator.share) {
+      const shareData = { title: "Outdoor Report", text: text };
+      if (photo) {
+        const blob = await fetch(photo.photo).then((response) => response.blob());
+        const file = new File([blob], "report.jpg", { type: "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          shareData.files = [file];
+        }
+      }
+      try {
+        await navigator.share(shareData);
+      } catch {
+        return;
+      }
+    } else {
+      window.location.href = "mailto:?subject=" + encodeURIComponent("Outdoor Report") + "&body=" + encodeURIComponent(text);
+    }
   }
 
   const editTemplate = (
@@ -82,6 +112,12 @@ function Report(props) {
         </p>
       )}
 
+      {report.direction !== undefined && report.direction !== null && (
+        <p className="meta">
+          Facing: {toCompassPoint(report.direction)} ({report.direction}°)
+        </p>
+      )}
+
       {photo && <img className="photo" src={photo.photo} alt={"Photo of " + report.note} />}
       {showCamera && <Camera onCapture={handleCapture} onClose={() => setShowCamera(false)} />}
 
@@ -91,6 +127,9 @@ function Report(props) {
         </button>
         <button type="button" className="btn btn-light" onClick={() => setShowCamera(true)}>
           {photo ? "Retake photo" : "Take photo"}
+        </button>
+        <button type="button" className="btn btn-light" onClick={handleShare}>
+          Share
         </button>
         <button type="button" className="btn btn-danger" onClick={() => props.deleteReport(report.id)}>
           Delete

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import usePersistedState from "./usePersistedState";
 import { db } from "./db";
@@ -9,6 +9,23 @@ import Report from "./components/Report";
 function App() {
   const [reports, setReports] = usePersistedState("reports", []);
   const [filter, setFilter] = useState("All");
+  const [isOnline, setOnline] = useState(navigator.onLine);
+
+  // Connection status
+  useEffect(() => {
+    function goOnline() {
+      setOnline(true);
+    }
+    function goOffline() {
+      setOnline(false);
+    }
+    window.addEventListener("online", goOnline);
+    window.addEventListener("offline", goOffline);
+    return () => {
+      window.removeEventListener("online", goOnline);
+      window.removeEventListener("offline", goOffline);
+    };
+  }, []);
 
   // Create
   async function addReport(data, photo) {
@@ -17,6 +34,7 @@ function App() {
       category: data.category,
       note: data.note,
       location: data.location,
+      direction: data.direction,
       createdAt: new Date().toLocaleString(),
     };
     setReports([newReport, ...reports]);
@@ -53,6 +71,10 @@ function App() {
         <h1>Outdoor Report</h1>
         <p>Report problems you find on site.</p>
       </header>
+
+      {!isOnline && (
+        <p className="offline">You are offline. Reports are still saved on this device.</p>
+      )}
 
       <main>
         {/* Form */}
