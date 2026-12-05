@@ -1,4 +1,4 @@
-// Serverless function on Vercel: stores all reports as one JSON value in Upstash Redis
+// Vercel Function
 const STORE_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const STORE_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 

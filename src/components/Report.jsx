@@ -15,6 +15,18 @@ function Report(props) {
   // Read the photo from IndexedDB
   const photo = useLiveQuery(() => db.photos.get(report.id), [report.id]);
 
+  function startEdit() {
+    setCategory(report.category);
+    setNote(report.note);
+    setEditing(true);
+  }
+
+  function handleDelete() {
+    if (window.confirm("Delete this report?")) {
+      props.deleteReport(report.id);
+    }
+  }
+
   function handleSave(event) {
     event.preventDefault();
     if (note.trim() === "") return;
@@ -126,7 +138,7 @@ function Report(props) {
       {showCamera && <Camera onCapture={handleCapture} onClose={() => setShowCamera(false)} />}
 
       <div className="btn-row">
-        <button type="button" className="btn btn-light" onClick={() => setEditing(true)}>
+        <button type="button" className="btn btn-light" onClick={startEdit}>
           Edit
         </button>
         <button type="button" className="btn btn-light" onClick={() => setShowCamera(true)}>
@@ -135,7 +147,7 @@ function Report(props) {
         <button type="button" className="btn btn-light" onClick={handleShare}>
           Share
         </button>
-        <button type="button" className="btn btn-danger" onClick={() => props.deleteReport(report.id)}>
+        <button type="button" className="btn btn-danger" onClick={handleDelete}>
           Delete
         </button>
       </div>
